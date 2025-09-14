@@ -1,8 +1,9 @@
 "use client";
 import { useTheme } from "next-themes";
+import { Moon, Sun } from "phosphor-react";
 import { useEffect, useState } from "react";
 
-export default function ThemeToggle() {
+export default function ThemeToggle({className}: {className?: string }) {
   const { theme, setTheme, resolvedTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
@@ -11,9 +12,9 @@ export default function ThemeToggle() {
   return (
     <button
       onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-      className="p-2 rounded bg-gray-200 dark:bg-gray-800"
+      className={` ${className}`}
     >
-      {resolvedTheme === "dark" ? "☀️" : "🌙"}
+      {resolvedTheme === "dark" ? <Sun weight="fill"/> : <Moon weight="fill"/>}
     </button>
   );
 }
