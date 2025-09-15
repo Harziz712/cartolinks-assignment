@@ -19,7 +19,7 @@ export const CarouselCard = ({ title, subtitle, description, image, badge, index
       isActive ? 'opacity-100 scale-100' : 'opacity-70 scale-95'
     }`}
   >
-    <div className="relative bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 rounded-2xl overflow-hidden h-[200px] md:h-[300px] lg:h-[400px] shadow-2xl">
+    <div className="relative bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 rounded-2xl overflow-hidden h-[200px] md:h-[300px] lg:h-[380px] shadow-2xl">
       <div className="absolute inset-0">
         <div className="absolute inset-0">
           <img
@@ -31,34 +31,44 @@ export const CarouselCard = ({ title, subtitle, description, image, badge, index
         <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-transparent"></div>
       </div>
       
-      <div className="relative z-10 h-full flex flex-col justify-between p-6 md:p-8 lg:p-12">
+      <div className="relative z-10 h-full flex flex-col justify-between p-1 md:p-2 lg:p-3  ">
         <div>
           {badge && (
-            <span className="inline-block px-3 py-1 text-xs font-medium text-white/90 bg-white/20 backdrop-blur-sm rounded-full mb-4">
+            <span className="inline-block px-3 py-1 text-xs font-medium text-white/60 backdrop-blur-sm rounded-full mb-4">
               {badge}
             </span>
           )}
           
-          <h2 className="text-3xl md:text-4xl lg:text-6xl font-bold text-white mb-4 leading-tight">
+          <div className=" mt-24 grid grid-cols-1 space-y-24">
+          <h2 className="text-3xl md:text-4xl lg:text-7xl font-bold text-white mb-4 text-center leading-tight">
             {title}
           </h2>
           
-          <h3 className="text-lg md:text-xl lg:text-2xl font-semibold text-white/90 mb-4">
-            {subtitle}
-          </h3>
-          
-          <p className="text-sm md:text-base text-white/80 max-w-md leading-relaxed">
-            {description}
-          </p>
-        </div>
+         <div className=" flex justify-between "> 
+                <div className=" col-span-1">
+                    
+                    <h3 className="text-lg md:text-xl lg:text-3xl font-semibold text-white/90 mb-1">
+                    {subtitle}
+                </h3>
+                
+                <p className="text-sm md:text-md text-white/80 max-w-md leading-relaxed">
+                    {description}
+                </p>
+                </div>
+       
         
-        <div className="flex justify-between items-end">
-          <button className="bg-white text-black px-6 py-3 rounded-full font-medium hover:bg-white/90 transition-colors duration-300 text-sm md:text-base">
+        <div className="flex justify-between items-end col-span-2">
+          <button className="bg-white text-black px-5 py-3 rounded-full font-semibold hover:bg-white/90 transition-colors duration-300 text-sm md:text-sm">
             Try {title}
           </button>
-          
+         </div>
+
+           </div>
+
+           </div>
         </div>
       </div>
+      
     </div>
   </div>
 );
