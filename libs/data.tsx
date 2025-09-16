@@ -1,4 +1,4 @@
-import { ImageSquare, VideoCamera, Sparkle, MagicWand, Pencil, MicrophoneStage, PersonSimpleRun, Brain } from "phosphor-react";
+import { ImageSquare, VideoCamera, Sparkle, MagicWand, Pencil, MicrophoneStage, PersonSimpleRun,  } from "phosphor-react";
 
   interface Slide {
   title: string;
@@ -40,51 +40,77 @@ import { ImageSquare, VideoCamera, Sparkle, MagicWand, Pencil, MicrophoneStage, 
     }
   ];  
 
+  const btnStyle = "flex-shrink-0 w-14 h-14 flex items-center justify-center rounded-md  text-gray-700 dark:text-gray-200";
 
 export const features = [
   {
     title: "Image",
     description: "Generate images with custom styles in Flux and Ideogram.",
     tag: "New",
-    icon: <ImageSquare size={20} weight="duotone" />,
+    icon: <div className={`${btnStyle}  bg-gradient-to-b from-gray-600 to-gray-200` }>
+           <ImageSquare size={20} weight="fill"  color="white"/>    
+          </div>,
   },
   {
     title: "Video",
     description: "Generate videos with Hailuo, Pika, Runway, Luma, and more.",
-    icon: <VideoCamera size={20} weight="duotone" />,
+    icon: 
+        <div className={`${btnStyle} bg-gradient-to-b from-yellow-400 to-yellow-200`}>
+        <VideoCamera size={20} weight="fill"  color="white" />
+        </div>
+
   },
   {
     title: "Realtime",
     description: "Realtime AI rendering on a canvas. Instant feedback loops.",
-    icon: <Sparkle size={20} weight="duotone" />,
+    icon: <div className={`${btnStyle}  bg-gradient-to-b from-blue-400 to-blue-200`}>
+    <Sparkle size={20} weight="fill"  color="white" />
+    </div>,
   },
   {
     title: "Enhancer",
     description: "Upscale and enhance images and videos up to 22K.",
     tag: "New",
-    icon: <MagicWand size={20} weight="duotone" />,
+    icon:
+    <div className={`${btnStyle} bg-gradient-to-b from-gray-900 to-gray-300`}>
+
+      <MagicWand size={20} weight="fill"  color="white" />
+    </div> 
   },
   {
     title: "Edit",
     description: "Add objects, change style, or expand photos and generations.",
     tag: "New",
-    icon: <Pencil size={20} weight="duotone" />,
+    icon:<div className={`${btnStyle}  bg-gradient-to-b from-purple-800 to-purple-200`}>
+
+      <Pencil size={20} weight="fill"  color="white" />,
+    </div>
   },
   {
     title: "Video Lipsync",
     description: "Lip sync any video to any audio.",
     tag: "New",
-    icon: <MicrophoneStage size={20} weight="duotone" />,
+    icon:
+    <div className={`${btnStyle}  bg-gradient-to-b from-teal-800 to-teal-200`}>
+
+      <MicrophoneStage size={20} weight="fill"  color="white" />,
+    </div>
   },
   {
     title: "Motion Transfer",
     description: "Transfer motion to images and animate characters.",
     tag: "New",
-    icon: <PersonSimpleRun size={20} weight="duotone" />,
+    icon: <div className={`${btnStyle} bg-black`}>
+
+      <PersonSimpleRun size={20} weight="fill"  color="white" />,
+    </div>
   },
   {
     title: "Train",
     description: "Teach Krea to replicate your style, products, or characters.",
-    icon: <Brain size={20} weight="duotone" />,
+    icon:<div className={`${btnStyle}`}>
+        <img src="/train.png" alt={"train"} />
+      {/* <Brain size={20} weight="fill"  color="white" />, */}
+    </div>
   },
 ];
