@@ -8,18 +8,18 @@ interface Slide {
   badge?: string;
 }
 
-interface CarouselCardProps extends Slide {
-  index: number;
-  isActive: boolean;
-}
+// interface CarouselCardProps extends Slide {
+//   index: number;
+//   isActive: boolean;
+// }
 
-export const CarouselCard = ({ title, subtitle, description, image, badge, index, isActive } :CarouselCardProps ) => (
+export const CarouselCard = ({ title, subtitle, description, image, badge} :Slide ) => (
   <div 
-    className={`flex-shrink-0 w-3xl transition-all duration-500  ${
-      isActive ? 'opacity-100 scale-100' : 'opacity-70 scale-95'
+    className={`flex-shrink-0 w-3xl transition-all duration-500 
+    scale-100
     }`}
   >
-    <div className="relative bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 rounded-2xl overflow-hidden h-[200px] md:h-[300px] lg:h-[380px] shadow-2xl">
+    <div className="relative rounded-2xl overflow-hidden h-[200px] md:h-[300px] lg:h-[380px] shadow-2xl">
       <div className="absolute inset-0">
         <div className="absolute inset-0">
           <img
@@ -31,10 +31,10 @@ export const CarouselCard = ({ title, subtitle, description, image, badge, index
         <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-transparent"></div>
       </div>
       
-      <div className="relative z-10 h-full flex flex-col justify-between p-1 md:p-2 lg:p-3  ">
+      <div className="relative z-10 h-full flex flex-col justify-between p-1 md:p-2 lg:p-3 ">
         <div>
           {badge && (
-            <span className="inline-block px-3 py-1 text-xs font-medium text-white/60 backdrop-blur-sm rounded-full mb-4">
+            <span className="inline-block px-3 py-1 text-xs font-medium text-white/90  rounded-full m-4 ">
               {badge}
             </span>
           )}
@@ -79,16 +79,20 @@ interface DotIndicatorProps {
   onClick: (index: number) => void;
 }
 
-export const DotIndicator = ({ total, current, onClick }:DotIndicatorProps) => (
-  <div className="flex justify-center space-x-2 ">
+export const DotIndicator = ({
+  total,
+  current,
+  onClick,
+}: DotIndicatorProps) => (
+  <div className="flex justify-center space-x-2">
     {Array.from({ length: total }).map((_, index) => (
       <button
         key={index}
         onClick={() => onClick(index)}
         className={`w-2 h-2 rounded-full transition-all duration-300 ${
-          current === index 
-            ? 'bg-white scale-125' 
-            : 'bg-white/30 hover:bg-white/50'
+          current === index
+            ? "bg-gray-900 dark:bg-white scale-125"
+            : "bg-gray-400 dark:bg-white/30 hover:bg-gray-500 dark:hover:bg-white/50"
         }`}
         aria-label={`Go to slide ${index + 1}`}
       />
@@ -96,20 +100,23 @@ export const DotIndicator = ({ total, current, onClick }:DotIndicatorProps) => (
   </div>
 );
 
-
 interface NavButtonProps {
-  direction: 'prev' | 'next';
+  direction: "prev" | "next";
   onClick: () => void;
   className?: string;
 }
 
-export const NavButton= ({ direction, onClick, className }:NavButtonProps) => (
+export const NavButton = ({
+  direction,
+  onClick,
+  className,
+}: NavButtonProps) => (
   <button
     onClick={onClick}
-    className={`  z-20 bg-white/10 backdrop-blur-sm hover:bg-white/20 text-white p-2  rounded-full transition-all duration-300 group ${className ?? ''}`}
-    aria-label={`${direction === 'prev' ? 'Previous' : 'Next'} slide`}
+    className={`z-20 bg-gray-200 dark:bg-white/10 backdrop-blur-sm hover:bg-gray-300 dark:hover:bg-white/20 text-gray-800 dark:text-white p-2 rounded-full transition-all duration-300 group ${className ?? ""}`}
+    aria-label={`${direction === "prev" ? "Previous" : "Next"} slide`}
   >
-    {direction === 'prev' ? (
+    {direction === "prev" ? (
       <CaretLeft className="group-hover:scale-110 transition-transform" />
     ) : (
       <CaretRight className="group-hover:scale-110 transition-transform" />

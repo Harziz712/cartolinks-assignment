@@ -1,5 +1,6 @@
 import HeroSlider from "@/components/HeroSlider";
 import Navbar from "@/components/Navbar";
+import FeatureGrid from "@/components/FeatureGrid";
 
 export default function Home() {
   return (
@@ -7,6 +8,7 @@ export default function Home() {
       <Navbar />
       <section className="p-6">
    <HeroSlider/>
+   <FeatureGrid/>
       </section>
     </main>
   );

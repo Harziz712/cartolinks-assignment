@@ -1,3 +1,5 @@
+import { ImageSquare, VideoCamera, Sparkle, MagicWand, Pencil, MicrophoneStage, PersonSimpleRun, Brain } from "phosphor-react";
+
   interface Slide {
   title: string;
   subtitle: string;
@@ -37,3 +39,52 @@
       badge: "VIDEO AI"
     }
   ];  
+
+
+export const features = [
+  {
+    title: "Image",
+    description: "Generate images with custom styles in Flux and Ideogram.",
+    tag: "New",
+    icon: <ImageSquare size={20} weight="duotone" />,
+  },
+  {
+    title: "Video",
+    description: "Generate videos with Hailuo, Pika, Runway, Luma, and more.",
+    icon: <VideoCamera size={20} weight="duotone" />,
+  },
+  {
+    title: "Realtime",
+    description: "Realtime AI rendering on a canvas. Instant feedback loops.",
+    icon: <Sparkle size={20} weight="duotone" />,
+  },
+  {
+    title: "Enhancer",
+    description: "Upscale and enhance images and videos up to 22K.",
+    tag: "New",
+    icon: <MagicWand size={20} weight="duotone" />,
+  },
+  {
+    title: "Edit",
+    description: "Add objects, change style, or expand photos and generations.",
+    tag: "New",
+    icon: <Pencil size={20} weight="duotone" />,
+  },
+  {
+    title: "Video Lipsync",
+    description: "Lip sync any video to any audio.",
+    tag: "New",
+    icon: <MicrophoneStage size={20} weight="duotone" />,
+  },
+  {
+    title: "Motion Transfer",
+    description: "Transfer motion to images and animate characters.",
+    tag: "New",
+    icon: <PersonSimpleRun size={20} weight="duotone" />,
+  },
+  {
+    title: "Train",
+    description: "Teach Krea to replicate your style, products, or characters.",
+    icon: <Brain size={20} weight="duotone" />,
+  },
+];
