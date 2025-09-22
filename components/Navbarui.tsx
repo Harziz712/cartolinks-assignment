@@ -86,33 +86,33 @@ export default function ProfileDropdown() {
   return (
     <div className="relative inline-block text-left " ref={dropdownRef}>
       <button
-        onClick={() => setOpen(!open)}
-        className="flex items-center space-x-2 px-2 py-1 rounded-md hover:bg-gray-100 dark:hover:bg-gray-800"
+      onClick={() => setOpen(!open)}
+      className="flex items-center space-x-2 px-2 py-1 rounded-md hover:bg-gray-100 dark:hover:bg-gray-800"
       >
-        <div className="h-6 w-6 rounded-full bg-gradient-to-tr from-purple-400 to-blue-400" />
-        <span className="text-sm font-medium text-gray-700 dark:text-gray-200">
-          Akanbi Abdulazeez k.
-        </span>
-        <CaretDown className="h-4 w-4 text-gray-500 dark:text-gray-300" />
+      <div className="h-6 w-6 rounded-full bg-gradient-to-tr from-purple-400 to-blue-400" />
+      <span className="text-sm font-medium text-gray-700 dark:text-gray-200">
+        Akanbi Abdulazeez k.
+      </span>
+      <CaretDown className="h-4 w-4 text-gray-500 dark:text-gray-300" />
       </button>
 
       {open && (
-        <div className="absolute right-0 mt-2 w-44 rounded-lg bg-white dark:bg-gray-900 shadow-lg ring-1  ring-black/5">
-          <div className="py-1">
-            <button className="w-full text-left px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800">
-              Profile
-            </button>
-            <button className="w-full text-left px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800">
-              Settings
-            </button>
-            <button className="w-full text-left px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800">
-              Creations
-            </button>
-            <button className="w-full text-left px-4 py-2 text-sm text-red-600 dark:text-red-400 hover:bg-gray-100 dark:hover:bg-gray-800">
-              Logout
-            </button>
-          </div>
+      <div className="absolute right-0 mt-2 w-44 rounded-lg bg-white dark:bg-gray-900 shadow-lg ring-1 ring-black/5 z-[9999]">
+        <div className="py-1">
+        <button className="w-full text-left px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800">
+          Profile
+        </button>
+        <button className="w-full text-left px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800">
+          Settings
+        </button>
+        <button className="w-full text-left px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800">
+          Creations
+        </button>
+        <button className="w-full text-left px-4 py-2 text-sm text-red-600 dark:text-red-400 hover:bg-gray-100 dark:hover:bg-gray-800">
+          Logout
+        </button>
         </div>
+      </div>
       )}
     </div>
   );

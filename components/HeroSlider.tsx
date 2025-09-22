@@ -47,26 +47,25 @@ const HeroSlider: React.FC = () => {
   };
 
   return (
-    <div className="w-full mx-auto px-4 py-8">
-      <div className="relative overflow-hidden rounded-2xl">
+    <div className="w-full mx-auto px-4 py-8" >
+      <div className="relative overflow-hidden rounded-2xl ">
         {/* Slides wrapper */}
         <div
-          className="flex transition-transform duration-700 ease-in-out gap-5"
-          style={{ transform: `translateX(-${currentSlide * 100}%)` }}
+          className="flex z-[-20] transition-transform duration-700 ease-in-out gap-5"
+          style={{
+            // use a larger slide width on large screens, full width on small screens
+            transform: `translateX(-${
+              currentSlide *
+              (typeof window !== 'undefined' && window.innerWidth >= 1024 ? 45 : 103)
+            }%)`,
+          }}
         >
           {slides.map((slide, index) => (
             <CarouselCard
               key={index}
-              {...slide}
+              {...slide}   
             />
           ))}
-        </div>
-
-        {/* Mobile counter */}
-        <div className="absolute bottom-6 right-6 md:hidden">
-          <div className="bg-black/50 dark:bg-white/20 backdrop-blur-sm text-white dark:text-gray-100 px-3 py-1 rounded-full text-sm">
-            {currentSlide + 1} / {slides.length}
-          </div>
         </div>
       </div>
 
@@ -84,7 +83,7 @@ const HeroSlider: React.FC = () => {
         {/* Dots */}
         <div className="absolute left-1/2 transform -translate-x-1/2 flex gap-2">
           <DotIndicator
-            total={slides.length}
+            total={slides.length }
             current={currentSlide}
             onClick={goToSlide}
           />

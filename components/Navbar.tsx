@@ -11,7 +11,7 @@ export default function Navbar() {
     "bg-gray-100 dark:bg-gray-800 py-2 px-3 rounded-xl hover:bg-gray-200 hover:dark:bg-gray-700 text-gray-700 dark:text-gray-200";
 
   return (
-    <nav className="w-full bg-white/80 dark:bg-gray-900/80 backdrop-blur supports-[backdrop-filter]:bg-opacity-80">
+    <nav className="fixed top-0 left-0 right-0 w-full z-[9999] bg-white/80 dark:bg-gray-900/80 backdrop-blur supports-[backdrop-filter]:bg-opacity-80">
       <div className="max-w-[100%] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between">
           <div className="flex items-center space-x-4">
@@ -56,7 +56,7 @@ export default function Navbar() {
 
       {/* === Mobile Menu === */}
       {mobileOpen && (
-        <div className="md:hidden bg-white dark:bg-gray-900 border-t absolute w-full z-10">
+        <div className="md:hidden bg-white dark:bg-gray-900 border-t fixed top-16 left-0 right-0 w-full z-[9999]">
           <div className="px-2 py-3 space-y-2">
             <EditTab
               className="grid w-full items-center space-y-2 px-3 py-2"

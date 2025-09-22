@@ -41,7 +41,7 @@ export const FeatureCard = ({
               </span>
             )}
           </div>
-          <p className="text-sm text-gray-500 dark:text-gray-400">
+          <p className="text-xs md:text-sm text-gray-500 dark:text-gray-400">
             {description}
           </p>
         </div>
@@ -50,7 +50,7 @@ export const FeatureCard = ({
       {/* Right button */}
       <button
         onClick={onClick}
-        className="ml-4 px-4 py-1.5 rounded-full text-sm font-medium  bg-gray-200 dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-800 dark:text-gray-200"
+        className="ml-4 px-4 py-1.5 rounded-full text-xs md:text-sm font-medium  bg-gray-200 dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-800 dark:text-gray-200"
       >
         Open
       </button>
